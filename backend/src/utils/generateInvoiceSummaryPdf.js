@@ -2,6 +2,7 @@ import puppeteer from "puppeteer-core";
 import path from "path";
 import fs from "fs";
 import { formatInTimeZone } from "date-fns-tz";
+import { getChromeExecutablePath } from "./chrome.js";
 
 const TIMEZONE = "Europe/London";
 
@@ -35,7 +36,7 @@ const formatDate = (dateString) => {
   // });
 
   const browser = await puppeteer.launch({
-    executablePath: "/snap/bin/chromium",
+    executablePath: getChromeExecutablePath(),
     headless: "new",
     args: [
       "--no-sandbox",

@@ -1,6 +1,7 @@
 import puppeteer from "puppeteer-core";
 import path from "path";
 import fs from "fs";
+import { getChromeExecutablePath } from "./chrome.js";
 
 export async function generateBankRemittancePdf({
   invoices,
@@ -223,7 +224,7 @@ const formatDate = (date) => {
   // });
 
   const browser = await puppeteer.launch({
-    executablePath: "/snap/bin/chromium",
+    executablePath: getChromeExecutablePath(),
     headless: "new",
     args: [
       "--no-sandbox",

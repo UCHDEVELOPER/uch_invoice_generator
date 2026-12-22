@@ -1,6 +1,7 @@
 import puppeteer from "puppeteer-core";
 import path from "path";
 import fs from "fs";
+import { getChromeExecutablePath } from "./chrome.js";
 
 export const generateDetailedInvoiceSummaryPdfFile = async (data) => {
   const { invoiceBatch } = data;
@@ -319,7 +320,7 @@ const formatDate = (date) => {
   // });
 
   const browser = await puppeteer.launch({
-    executablePath: "/snap/bin/chromium",
+    executablePath: getChromeExecutablePath(),
     headless: "new",
     args: [
       "--no-sandbox",
