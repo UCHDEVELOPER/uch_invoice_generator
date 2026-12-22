@@ -10,6 +10,7 @@ import {
   updateInvoiceService,
 } from "../../services/selfownDriverServices/invoiceService.js";
 import { validateObjectId } from "../../helpers/validator.js";
+import { getChromeExecutablePath } from "../../utils/chrome.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -101,7 +102,7 @@ async function initBrowser() {
   launchingPromise = (async () => {
     try {
       const browser = await puppeteer.launch({
-        executablePath: "/usr/bin/google-chrome-stable",
+        executablePath: getChromeExecutablePath(),
         headless: true,
         dumpio: true,
         timeout: 60000,

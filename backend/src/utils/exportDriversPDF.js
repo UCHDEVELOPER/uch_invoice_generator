@@ -3,6 +3,7 @@ import fs from "fs";
 import puppeteer from "puppeteer-core";
 import { prisma } from "../config/prismaClient.js";
 import dotenv from "dotenv";
+import { getChromeExecutablePath } from "./chrome.js";
 
 dotenv.config();
 
@@ -392,7 +393,7 @@ export async function createDriversPdf({ drivers, columns }) {
     // });
 
     browser = await puppeteer.launch({
-      executablePath: "/snap/bin/chromium",
+      executablePath: getChromeExecutablePath(),
       headless: "new",
       args: [
         "--no-sandbox",
